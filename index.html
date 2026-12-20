@@ -229,6 +229,10 @@ header.small .bar{padding-block:6px 4px}
 .ctas{flex-wrap:wrap}
 .vid-title{font-family:Trashim,Rubik,sans-serif;font-size:28px;text-align:center;margin:40px 0 0}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.rec-more{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;background:var(--plum);font-size:18px;line-height:1.5;cursor:pointer}
+.rec-more::after{display:none}
+.rec-more b{font-family:Trashim,Rubik,sans-serif;font-size:26px}
+dialog#rec-dlg{width:min(760px,100vw)}
 </style>
 </head>
 <body>
@@ -242,8 +246,8 @@ header.small .bar{padding-block:6px 4px}
       <a href="#services">מה אני עושה</a>
       <a href="#trips">טיולים</a>
       <a href="#pricing">תכנון טיול</a>
-      <a href="#tips">טיפטיול</a>
       <a href="#join">הצטרפות</a>
+      <a href="#tips">טיפטיול</a>
     </nav>
   </div>
 </header>
@@ -352,6 +356,24 @@ header.small .bar{padding-block:6px 4px}
 
   
 
+
+  <section id="join-sec">
+    <div class="wrap">
+      <div class="join" id="join">
+        <div>
+          <h2 class="hand">בואי לקבוצה</h2>
+          <p>קבוצה שקטה, רק לנשים. <b style="color:#fff">בקבוצה עולה תוכן שלא תמצאי באתר:</b> דילטיול, מבצעי טיסות ועדכוני תעופה בזמן אמת, סיכומי טיול מלאים וסרטוני הדרכה. התוכן עליי, הקפה עלייך ☕</p>
+        </div>
+        <a class="btn" href="https://wa.me/972505685356?text=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20%D7%94%D7%98%D7%99%D7%95%D7%9C%D7%99%D7%9D%20%D7%94%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%D7%A9%D7%9C%D7%9A%2C%20%D7%A9%D7%9E%D7%99%3A" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          להצטרפות לקהילה
+        </a>
+      </div>
+      <h3 class="vid-title">מה עוד יש בקבוצה שלי?</h3><div class="vids" style="margin-top:12px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg"><source src="assets/video-promo.mp4" type="video/mp4"></video></figure></div>
+      <h3 class="vid-title">סיכום טיול לדוגמה: דולומיטים בשלכת 🍂</h3><div class="recs-wrap" style="margin-top:14px"><div class="recs" data-set="summary" data-n="13" data-more="1" role="list"></div></div>
+    </div>
+  </section>
+
   <section id="tips">
     <div class="wrap">
       <h2 class="sec-title hand">טיפטיול ✨</h2>
@@ -368,22 +390,6 @@ header.small .bar{padding-block:6px 4px}
       <div class="tiplist" id="list"></div>
       <div style="text-align:center;margin-top:22px"><button type="button" class="btn ghost" id="more"></button></div>
       <p style="text-align:center;color:var(--muted);margin:14px 0 0">טיפטיולים חדשים, דילים ועדכונים עולים קודם בקבוצה · <a href="#join">להצטרפות</a></p>
-    </div>
-  </section>
-
-  <section id="join-sec">
-    <div class="wrap">
-      <div class="join" id="join">
-        <div>
-          <h2 class="hand">בואי לקבוצה</h2>
-          <p>קבוצה שקטה, רק לנשים. <b style="color:#fff">בקבוצה עולה תוכן שלא תמצאי באתר:</b> דילטיול, מבצעי טיסות ועדכוני תעופה בזמן אמת, סיכומי טיול מלאים וסרטוני הדרכה. התוכן עליי, הקפה עלייך ☕</p>
-        </div>
-        <a class="btn" href="https://wa.me/972505685356?text=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20%D7%94%D7%98%D7%99%D7%95%D7%9C%D7%99%D7%9D%20%D7%94%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%D7%A9%D7%9C%D7%9A%2C%20%D7%A9%D7%9E%D7%99%3A" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          להצטרפות לקהילה
-        </a>
-      </div>
-      <h3 class="vid-title">מה עוד יש בקבוצה שלי?</h3><div class="vids" style="margin-top:12px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg"><source src="assets/video-promo.mp4" type="video/mp4"></video></figure></div>
     </div>
   </section>
 </main>
@@ -509,11 +515,12 @@ header.small .bar{padding-block:6px 4px}
       var i=rev?n+1-k:k;
       var src='assets/rec/'+set+'-'+(i<10?'0':'')+i+'.jpg';
       var b=document.createElement('button'); b.type='button'; b.className='rec'; b.setAttribute('role','listitem');
-      b.setAttribute('aria-label','המלצה '+k+' מתוך '+n);
+      b.setAttribute('aria-label',(set==='summary'?'עמוד ':'המלצה ')+k+' מתוך '+n);
       b.innerHTML='<img src="'+src+'" alt="צילום מסך של המלצה מלקוחות" loading="lazy">';
       (function(src,b){ b.addEventListener('click',function(){ last=b; im.src=src; d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; }); })(src,b);
       box.appendChild(b);
     }
+    if(box.dataset.more){ var m=document.createElement('a'); m.className='rec rec-more'; m.href='#join'; m.setAttribute('role','listitem'); m.innerHTML='<span>להמשך הסיכום<br>ועוד עשרות סיכומים<br><b>בואי לקבוצה</b></span>'; box.appendChild(m); }
   });
   function close(){ d.close(); }
   document.getElementById('rec-close').addEventListener('click',close);
