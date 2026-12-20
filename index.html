@@ -228,6 +228,7 @@ header.small .bar{padding-block:6px 4px}
 .tagline{margin:0 0 12px;font-weight:600;color:var(--plum-2);font-size:clamp(22px,2.6vw,28px);line-height:1.3}
 .ctas{flex-wrap:wrap}
 .vid-title{font-family:Trashim,Rubik,sans-serif;font-size:28px;text-align:center;margin:40px 0 0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
 </head>
 <body>
@@ -395,18 +396,19 @@ header.small .bar{padding-block:6px 4px}
 <dialog id="trip-dlg" aria-labelledby="trip-title"><div class="dlg-bar"><button type="button" id="trip-close" class="btn ghost">סגירה ✕</button></div><div id="trip-body"></div></dialog>
 
 <dialog id="rec-dlg" aria-label="המלצה"><div class="dlg-bar"><button type="button" id="rec-close" class="btn ghost">סגירה ✕</button></div><img id="rec-img" alt=""></dialog>
-<script src="tips.js"></script>
-<script src="trips.js"></script>
+<script src="tips.js?v=2"></script>
+<script src="trips.js?v=2"></script>
 <script>
 (function(){
   var T = window.TRIPS || [], box = document.getElementById('trips-list');
   var dlg = document.getElementById('trip-dlg'), dbody = document.getElementById('trip-body'), lastBtn = null;
+  function when(w){ return esc(w).replace(/^([0-9\-\/]+)/,'<span dir="ltr" class="ltr">$1</span>'); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function wa(t){ return 'https://wa.me/972505685356?text='+encodeURIComponent('היי הדס, אשמח לשמוע על '+t.title); }
   T.forEach(function(t){
     var el=document.createElement('article'); el.className='trip';
     el.innerHTML='<button type="button" class="trip-img" aria-label="'+esc(t.title)+': פרטים נוספים"><img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'" loading="lazy"></button>'
-      +'<div class="trip-info"><span class="pill '+esc(t.statusKind)+'">'+esc(t.status)+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.when)+(t.price?' · '+esc(t.price):'')+'</p>'
+      +'<div class="trip-info"><span class="pill '+esc(t.statusKind)+'">'+esc(t.status)+'</span><h3>'+esc(t.title)+'</h3><p>'+when(t.when)+(t.price?' · '+esc(t.price):'')+'</p>'
       +'<button type="button" class="btn">לפרטים נוספים</button></div>';
     el.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ open(t,b); }); });
     box.appendChild(el);
@@ -414,7 +416,7 @@ header.small .bar{padding-block:6px 4px}
   function open(t,btn){
     lastBtn=btn;
     dbody.innerHTML='<h2 id="trip-title">'+esc(t.title)+'</h2>'
-      +'<ul class="facts"><li><b>מתי:</b> '+esc(t.when)+'</li><li><b>טיסות:</b> '+esc(t.flights)+'</li>'
+      +'<ul class="facts"><li><b>מתי:</b> '+when(t.when)+'</li><li><b>טיסות:</b> '+esc(t.flights)+'</li>'
       +(t.price?'<li><b>מחיר:</b> '+esc(t.price)+(t.priceNote?' ('+esc(t.priceNote)+')':'')+'</li>':'')
       +'<li><b>סטטוס:</b> '+esc(t.status)+'</li></ul>'
       +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>'
