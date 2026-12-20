@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדס טרכטר | לוקחת אותך רחוק</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="תכנון טיולים לחו״ל, טיולים מאורגנים לנשים, וכל הטיפטיולים במקום אחד.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Trashim";src:url("assets/fonts/trashim-bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  --cream:#F1F6F9; --paper:#FFFFFF; --plum:#24434D; --plum-2:#3E6B79;
+  --sage:#3E6B79; --sage-soft:#DCE9EE; --line:#D3E1E7; --muted:#4F6870;
+  --radius:18px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;color:var(--plum);background:var(--cream);line-height:1.65;font-size:17px;overflow-x:clip}
+a{color:var(--plum)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hand{font-family:Trashim,Rubik,sans-serif;font-weight:700}
+h3,.card h3,.price h3,.incl h3,.tip h3{font-family:Trashim,Rubik,sans-serif;font-weight:700}
+
+/* header */
+header{position:relative;z-index:10;background:rgba(241,246,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:12px 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.brand img{width:120px;height:120px}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a:hover{background:#E2EDF1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--plum);color:#fff;text-decoration:none;font-weight:500;border:0;font:inherit;cursor:pointer}
+.btn:hover{background:var(--plum-2)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.ghost:hover{background:#E2EDF1}
+.btn svg{width:20px;height:20px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:.95;margin:0 0 10px}
+.hero .lead{font-size:20px;max-width:30ch;margin:0 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;position:relative}
+.hero figure .photo{width:100%;height:min(560px,70vh);object-fit:cover;border-radius:220px 220px var(--radius) var(--radius)}
+.stamp{position:absolute;bottom:-28px;inset-inline-end:10px;width:130px;height:130px;border-radius:50%;background:var(--paper);box-shadow:0 6px 24px rgba(36,67,77,.15)}
+
+section{padding:64px 0}
+.sec-title{font-size:clamp(44px,6vw,64px);line-height:1;margin:0 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
+.about img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{margin:0 0 14px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.card .icon{width:52px;height:52px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;color:var(--sage)}
+.card .icon svg{width:26px;height:26px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card-photo{margin:-28px -28px 6px;width:calc(100% + 56px)!important;max-width:none;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
+
+
+
+@media (max-width:700px){header{position:static}nav a{padding:8px 10px}}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.price{background:var(--plum);color:#fff;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.price:nth-child(2){background:var(--plum-2)}
+.price h3{margin:0;font-size:22px;font-weight:500;color:#D6E6EC}
+.price .amt{margin:6px 0 0;font-size:20px}
+.price .amt b{font-size:56px;line-height:1;font-weight:600}
+.price .min{margin:6px 0 0;color:#D6E6EC}
+.incl{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+@media (max-width:620px){.incl{grid-column:auto}}
+.incl h3{margin:0 0 10px;font-size:22px}
+.incl ul{margin:0 0 14px;padding:0;list-style:none}
+.incl li{margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.incl .em{font-size:22px;line-height:1.3}
+.incl .note{color:var(--muted);font-size:15px;margin:0 0 16px}
+/* trips flip */
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.flip{position:relative;perspective:1400px;aspect-ratio:1529/2048}
+.flip .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 24px rgba(36,67,77,.14);background:#fff}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column}
+.face img{width:100%;height:100%;object-fit:cover}
+.front button,.back button.turn{all:unset;position:absolute;inset:0;cursor:pointer}
+.front button:focus-visible,.back button.turn:focus-visible{outline:3px solid var(--sage);outline-offset:-3px;border-radius:var(--radius)}
+.badge{position:absolute;top:14px;inset-inline-start:14px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px;background:#fff;color:var(--plum);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.badge.last{background:#B3261E;color:#fff}.badge.full{background:var(--plum);color:#fff}.badge.open{background:#fff;color:var(--sage)}
+.full-veil{position:absolute;inset:0;background:rgba(36,67,77,.35)}
+.hint{position:absolute;bottom:14px;inset-inline-end:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:14px;display:flex;gap:6px;align-items:center}
+.hint svg{width:16px;height:16px}
+.made{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:28px;color:#fff;background:linear-gradient(180deg,#5D8C9A 0%,#24434D 100%)}
+.made h3{margin:0;font-size:40px;line-height:1.05}
+.made p{margin:0;color:#E4F0F3}
+.made .when{font-weight:600;color:#fff}
+.back .top{padding:18px 20px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.back .top h3{margin:0;font-size:19px}
+.back .top small{color:var(--muted)}
+.back .x{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.back .x:focus-visible{outline:2px solid var(--sage)}
+.back .x svg{width:20px;height:20px}
+.faq{overflow-y:auto;padding:14px 20px 20px;font-size:15px;line-height:1.5}
+.faq dt{font-weight:600;margin-top:12px}
+.faq dt:first-child{margin-top:0}
+.faq dd{margin:2px 0 0;color:var(--muted)}
+.back .cta{padding:12px 20px;border-top:1px solid var(--line)}
+.back .cta .btn{width:100%}
+.vids{margin-top:28px}
+.vid{margin:0 auto;width:min(100%,340px);text-align:center}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:var(--radius);background:#24434D;display:block;box-shadow:0 6px 24px rgba(36,67,77,.18)}
+.vid figcaption{font-family:Trashim,Rubik,sans-serif;font-size:22px;margin-top:10px}
+
+.video-slot{aspect-ratio:9/16;width:min(100%,320px);margin-inline:auto;border-radius:var(--radius);background:linear-gradient(160deg,#3E6B79,#24434D);color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:20px}
+.video-slot b{font-family:Trashim,Rubik,sans-serif;font-size:24px;line-height:1.2}
+.video-slot span{color:#D6E6EC}
+a.video-slot:hover{filter:brightness(1.1)}
+.video-slot svg{width:64px;height:64px;color:#fff}
+.video-slot svg{width:56px;height:56px;color:var(--sage)}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+
+/* tips */
+#tips{background:var(--paper);border-block:1px solid var(--line)}
+.tools{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.search{position:relative}
+.search input{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:999px;padding:12px 52px 12px 20px;font:inherit;background:#fff;color:var(--plum)}
+.search input:focus{outline:2px solid var(--sage);outline-offset:2px;border-color:transparent}
+.search svg{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--muted);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--plum);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.count{color:var(--muted);font-size:15px;margin:0}
+.tiplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.tip{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tip button.head{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:flex-start;width:100%;padding:20px;cursor:pointer;min-height:44px}
+.tip button.head:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:var(--radius)}
+.num{flex:none;min-width:52px;height:52px;border-radius:50%;background:var(--sage-soft);color:var(--sage);display:grid;place-items:center;font-family:Trashim,Rubik,sans-serif;font-weight:700;font-size:22px}
+.tip h3{margin:2px 0 6px;font-size:18px;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;color:var(--muted);background:var(--cream);border-radius:999px;padding:2px 10px}
+.chev{flex:none;margin-inline-start:auto;width:22px;height:22px;color:var(--muted);transition:transform .2s}
+.tip.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 20px 22px;white-space:pre-line;font-size:16px;border-top:1px dashed var(--line);padding-top:16px;overflow-wrap:anywhere}
+.tip.open .body{display:block}
+.body a{color:var(--sage);font-weight:500}
+mark{background:#F6E3B0;color:inherit;border-radius:3px;padding:0 2px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* join */
+.join{background:var(--plum);color:#fff;border-radius:28px;padding:48px 32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.join h2{margin:0;font-size:clamp(44px,6vw,62px);line-height:1}
+.join p{margin:8px 0 0;max-width:46ch;color:#D6E6EC}
+.join .btn{background:#fff;color:var(--plum)}
+.join .btn:hover{background:var(--cream)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px;text-align:center}
+footer img{width:72px;margin:0 auto 10px}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="הדס טרכטר, לוקחת אותך רחוק - לראש העמוד"><img src="assets/logo.png" alt="הדס טרכטר, לוקחת אותך רחוק"></a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#about">מי אני</a>
+      <a href="#services">מה אני עושה</a>
+      <a href="#trips">טיולים</a>
+      <a href="#pricing">תכנון טיול</a>
+      <a href="#tips">טיפטיול</a>
+      <a href="#join">הצטרפות</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1 class="hand">לוקחת אותך<br>רחוק</h1>
+      <p style="margin:0 0 14px;font-weight:600;color:var(--plum-2);font-size:20px">הדס טרכטר, יועצת טיולים בארץ ובעולם</p>
+      <p class="lead">טיולים לחו״ל, בזול, בכשרות ובכיף. טיולים מאורגנים לנשים, תכנון טיול אישי, ומלא ידע בחינם.</p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/972505685356?text=%D7%94%D7%99%D7%99%20%D7%94%D7%93%D7%A1%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          דברי איתי
+        </a>
+        <a class="btn ghost" href="#tips">לכל הטיפטיולים</a>
+      </div>
+    </div>
+    <figure>
+      <img class="photo" src="assets/hero.jpg" alt="בקתת עץ בכפר ההררי שמואה באלפים האיטלקיים, מול יערות, פסגות ושמיים כחולים" style="object-position:50% 40%">
+    </figure>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="sec-title hand">נעים מאוד, אני הדס 🙋🏻‍♀️</h2>
+        <p>נשואה ואמא לחמישה בנדיטים, רו״ח בהכשרתי ובניסיוני, שבשנים האחרונות די זנחה את עולם הכספים לטובת עולם מלא יופי, נופים, אקסטרים וכיף.</p>
+        <p>אני אוהבת לטייל בחו״ל. אחיות שלי יגידו ש״אוהבת״ זאת מילה קטנטנה, אמא שלי תגלגל עיניים, והילדים יגידו שאני לא לוקחת אותם מספיק 😁</p>
+        <p>לפני כמה שנים פתחתי קבוצת וואטסאפ כדי לחלוק עם חברות את מה שלמדתי: איך מזמינים טיסות בזול, איך מטיילים עם ילדים, איך מסתדרים עם אוכל כשר. עם הזמן הקבוצה גדלה, ואני התמקצעתי ונהייתי מתכננת טיולים שמוציאה קבוצות נשים לחו״ל.</p>
+        <p>אבל המטרה נשארה אותה מטרה: לחלוק ידע, כי בסוף זה חוזר לטוב עבור כולנו 🙏🏼</p>
+      </div>
+      <img src="assets/picnic.jpg" alt="כוסות יין ופיקניק על מזח באגם וולפגנגזה, מול ההרים" style="object-position:50% 50%">
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title hand">מה אני עושה</h2>
+      <p class="sec-sub">שלוש דרכים לצאת לטייל איתי, או בזכותי.</p>
+      <div class="cards">
+        <article class="card">
+          <img class="card-photo" src="assets/group-card.jpg" alt="שמונה מטיילות יושבות עם הגב על הדשא מול הרי הטטרה" style="object-position:45% 50%">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A6 6 0 0 1 22 20"/></svg></div>
+          <h3>טיולי בוטיק לנשים</h3>
+          <p>בקבוצות קטנות ואינטימיות, עד 8 משתתפות, לחוויה מושלמת. טיולי נוף, טבע ואקסטרים, טיולים עירוניים מיוחדים והרבה כיף. צילומים מושלמים (אני גם צלמת 📸) ואווירה נשית שפותחת את הלב.</p>
+          <a class="btn ghost" href="#trips">לטיולים הבאים</a>
+        </article>
+        <article class="card">
+          <img class="card-photo" src="assets/card-plan.jpg" alt="מים בצבע טורקיז ליד מזח עץ באגם אוסטרי">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+          <h3>תכנון טיול אישי</h3>
+          <p>למשפחות, לזוגות ולקבוצות חברות. יש לך תקציב (ריאלי 😉) וחלום ולא יודעת מאיפה להתחיל? אני בונה לך את הטיול עד הפרט האחרון, עם לו״ז מפורט וליווי בוואטסאפ לאורך הטיול.</p>
+          <a class="btn ghost" href="#pricing">למחירון</a>
+        </article>
+        <article class="card">
+          <img class="card-photo" src="assets/card-group.jpg" alt="סירות עץ צהובות באגם בהרי הטטרה">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>קבוצת וואטסאפ גדושה בידע</h3>
+          <p>קבוצת וואטסאפ שקטה לנשים, עם טיפטיול, דילטיול (טיסה+לינה במחיר שווה), סיכומי טיול מפורטים, סרטוני הדרכה ועדכוני תעופה.</p>
+          <a class="btn ghost" href="#join">להצטרפות</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trips" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title hand">הטיולים הבאים</h2>
+      <p class="sec-sub">לחצי על הטיול לפרטים נוספים.</p>
+      <div class="trips" id="trips-list"></div>
+      <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-credo.jpg"><source src="assets/video-credo.mp4" type="video/mp4"></video><figcaption>האני מאמין שלי בטיולי נשים</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title hand">תכנון טיול אישי</h2>
+      <p class="sec-sub">טיול שתפור בדיוק עליכם, למשפחה, לזוג או לקבוצת חברות. המחיר זהה לקבוצה של עד 10 אנשים.<br><b>הזמנת תכנון טיול מינימום שבועיים מראש, לפני היציאה לטיול.</b></p>
+      <div class="price-grid">
+        <div class="price">
+          <h3>טיול עירוני</h3>
+          <p class="amt"><b>250₪</b> ליום</p>
+          <p class="min">מינימום 4 ימים</p>
+        </div>
+        <div class="price">
+          <h3>טיול בטבע</h3>
+          <p class="amt"><b>300₪</b> ליום</p>
+          <p class="min">מינימום 3 ימים</p>
+        </div>
+        <div class="incl">
+          <h3>התכנון כולל</h3>
+          <ul>
+            <li><span class="em" aria-hidden="true">📞</span><span><b>שיחה מקדימה</b> לתיאום ציפיות והבנת הצרכים שלכם לטיול</span></li>
+            <li><span class="em" aria-hidden="true">📑</span><span><b>לו״ז אינטראקטיבי</b> שמותאם במיוחד עבורכם, מפורט, עם קישורים וכל המידע החשוב</span></li>
+            <li><span class="em" aria-hidden="true">👩🏻‍💻</span><span><b>פגישת זום</b> להסבר מפורט על התכנון ומידע משמעותי נוסף על היעד</span></li>
+            <li><span class="em" aria-hidden="true">📱</span><span><b>ליווי מרחוק בוואטסאפ</b> במהלך הטיול, ושינויים במידת הצורך בהתאם למזג האוויר</span></li>
+          </ul>
+          <p class="note">סגירת טיסות, רכב ומקום לינה בתוספת תשלום.</p>
+          <a class="btn" href="https://wa.me/972505685356?text=%D7%94%D7%99%D7%99%20%D7%94%D7%93%D7%A1%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F%20%D7%98%D7%99%D7%95%D7%9C" target="_blank" rel="noopener">דברי איתי על הטיול שלכם</a>
+        </div>
+      </div>
+      <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-plan.jpg"><source src="assets/video-plan.mp4" type="video/mp4"></video><figcaption>ככה נראה תכנון טיול</figcaption></figure></div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <section id="tips">
+    <div class="wrap">
+      <h2 class="sec-title hand">טיפטיול ✨</h2>
+      <p class="sec-sub">כל הטיפים הקטנים שעשו לטיולים שלנו הבדל גדול. חלקם שלי וחלקם של הנשים המדהימות מהקבוצה. חפשי מילה, או בחרי נושא.</p>
+      <div class="tools">
+        <div class="search">
+          <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">חיפוש בטיפים</label>
+          <input id="q" type="search" placeholder="למשל: רכב, ילדים, וויזר, כשר..." autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="tiplist" id="list"></div>
+      <div style="text-align:center;margin-top:22px"><button type="button" class="btn ghost" id="more"></button></div>
+      <p style="text-align:center;color:var(--muted);margin:14px 0 0">טיפטיולים חדשים, דילים ועדכונים עולים קודם בקבוצה. <a href="#join">להצטרפות</a></p>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="vids" style="margin-bottom:24px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg"><source src="assets/video-promo.mp4" type="video/mp4"></video><figcaption>בואי לראות עוד פרטים על קבוצת הטיולים הסודית שלי</figcaption></figure></div>
+      <div class="join">
+        <div>
+          <h2 class="hand">בואי לקבוצה</h2>
+          <p>קבוצה שקטה, רק לנשים. <b style="color:#fff">בקבוצה עולה תוכן שלא תמצאי באתר:</b> דילטיול, מבצעי טיסות ועדכוני תעופה בזמן אמת, סיכומי טיול מלאים וסרטוני הדרכה. התוכן עליי, הקפה עלייך ☕</p>
+        </div>
+        <a class="btn" href="https://wa.me/972505685356?text=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20%D7%94%D7%98%D7%99%D7%95%D7%9C%D7%99%D7%9D%20%D7%94%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%D7%A9%D7%9C%D7%9A%2C%20%D7%A9%D7%9E%D7%99%3A" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          אני רוצה להצטרף
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="">
+  הדס טרכטר · לוקחת אותך רחוק · <a href="https://wa.me/972505685356" target="_blank" rel="noopener">050-5685356</a>
+</footer>
+
+<script src="tips.js"></script>
+<script src="trips.js"></script>
+<script>
+(function(){
+  var T = window.TRIPS || [], box = document.getElementById('trips-list');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var turn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>';
+  T.forEach(function(t){
+    var front = t.img ? '<img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'">'
+      : '<div class="made"><span class="hand" style="font-size:22px">חדש!</span><h3 class="hand">'+esc(t.title)+'</h3><p class="when">'+esc(t.when)+'</p><p>'+esc(t.sub||'')+'</p></div>';
+    var el=document.createElement('div'); el.className='flip';
+    el.innerHTML='<div class="in">'
+      +'<div class="face front">'+front+'<span class="hint">'+turn+'לפרטים נוספים</span>'
+      +'<button type="button" aria-label="'+esc(t.title)+': פרטים נוספים"></button></div>'
+      +'<div class="face back" aria-hidden="true"><div class="top"><div><h3>'+esc(t.title)+'</h3><small>'+esc(t.when)+' · '+esc(t.status)+'</small></div><button type="button" class="x" aria-label="חזרה לפלייר">'+turn+'</button></div>'
+      +'<dl class="faq">'+t.faq.map(function(f){return '<dt>'+esc(f.q)+'</dt><dd>'+esc(f.a)+'</dd>';}).join('')+'</dl>'
+      +'<div class="cta"><a class="btn" href="https://wa.me/972505685356?text='+encodeURIComponent('היי הדס, אשמח לשמוע על '+t.title)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a></div></div>'
+      +'</div>';
+    var fr=el.querySelector('.front'), bk=el.querySelector('.back');
+    function set(on){ el.classList.toggle('on',on); bk.setAttribute('aria-hidden',!on); fr.setAttribute('aria-hidden',on); (on?bk.querySelector('.x'):fr.querySelector('button')).focus({preventScroll:true}); }
+    fr.querySelector('button').addEventListener('click',function(){set(true);});
+    bk.querySelector('.x').addEventListener('click',function(){set(false);});
+    box.appendChild(el);
+  });
+})();
+
+(function(){
+  var TIPS = window.TIPS || [];
+  var CATS = ['הכל','טיסות ושדה','רכב ונהיגה','אריזה וציוד','אוכל וכשרות','ילדים ומשפחה','כסף ותקציב','תכנון ומידע','חוויה ומזכרות'];
+  var cat = 'הכל', q = '', all = false, more = document.getElementById('more');
+  var list = document.getElementById('list'), chips = document.getElementById('chips'), count = document.getElementById('count'), input = document.getElementById('q');
+
+  function norm(s){ return (s||'').replace(/[\u0591-\u05C7]/g,'').replace(/[׳'״"`]/g,'').replace(/ו?ו/g,'ו').replace(/י?י/g,'י').toLowerCase(); }
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+  function fmt(text, terms){
+    var h = esc(text);
+    h = h.replace(/(https?:\/\/[^\s<]+)/g, function(u){ return '<a href="'+u+'" target="_blank" rel="noopener">'+(u.length>45?u.slice(0,42)+'…':u)+'</a>'; });
+    h = h.replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+    terms.forEach(function(t){ if(t.length>1){ h = h.replace(new RegExp('(?![^<]*>)('+escRe(esc(t))+')','g'),'<mark>$1</mark>'); }});
+    return h;
+  }
+  TIPS.forEach(function(t){ t._n = norm(t.title+' '+t.body+' '+t.cats.join(' ')); });
+
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=c; b.setAttribute('aria-pressed', c===cat);
+    b.addEventListener('click', function(){ cat=c; Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed', x.textContent===c);}); render(); });
+    chips.appendChild(b);
+  });
+
+  function render(){
+    var terms = q.trim().split(/\s+/).filter(Boolean);
+    var nterms = terms.map(norm);
+    var items = TIPS.filter(function(t){
+      if(cat!=='הכל' && t.cats.indexOf(cat)<0) return false;
+      return nterms.every(function(w){ return t._n.indexOf(w)>=0; });
+    });
+    function score(t){ var s=0, nt=norm(t.title), nc=norm(t.cats.join(' ')); nterms.forEach(function(w){ if(nt.indexOf(w)>=0) s+=10; if(nc.indexOf(w)>=0) s+=5; s+=Math.min(t._n.split(w).length-1,5); }); return s; }
+    items.sort(function(a,b){ return nterms.length ? (score(b)-score(a)) || (b.n-a.n) : b.n-a.n; });
+    var total = items.length, limited = !all && !terms.length && cat==='הכל';
+    if (limited) items = items.slice(0,3);
+    more.hidden = !limited; more.textContent = 'לכל '+TIPS.length+' הטיפטיולים';
+    count.textContent = limited ? 'הטיפטיולים האחרונים' : total ? (total===TIPS.length ? TIPS.length+' טיפים' : 'נמצאו '+total+' טיפים') : '';
+    list.innerHTML = items.length ? '' : '<div class="empty">לא מצאתי טיפ כזה. אולי תנסי מילה אחרת? או <a href="https://wa.me/972505685356" target="_blank" rel="noopener">שאלי אותי</a> 🙋🏻‍♀️</div>';
+    items.forEach(function(t, i){
+      var el = document.createElement('article'); el.className='tip' + (terms.length && i<3 ? ' open':'');
+      var id = 'tb'+t.n+'-'+i;
+      el.innerHTML = '<button class="head" type="button" aria-expanded="'+(terms.length && i<3)+'" aria-controls="'+id+'">'
+        + '<span class="num">#'+t.n+'</span>'
+        + '<span><h3>'+fmt(t.title, terms)+'</h3><span class="tags">'+t.cats.map(function(c){return '<span class="tag">'+c+'</span>';}).join('')+'</span></span>'
+        + '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+        + '<div class="body" id="'+id+'">'+fmt(t.body, terms)+'</div>';
+      el.querySelector('button').addEventListener('click', function(){
+        var o = el.classList.toggle('open'); this.setAttribute('aria-expanded', o);
+      });
+      list.appendChild(el);
+    });
+  }
+  more.addEventListener('click', function(){ all=true; render(); });
+  var timer; input.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(function(){ q=input.value; render(); },120); });
+  render();
+})();
+</script>
+</body>
+</html>
