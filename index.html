@@ -213,7 +213,7 @@ footer img{width:72px;margin:0 auto 10px}
 .recs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .rec{flex:0 0 240px;height:340px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;padding:0;cursor:zoom-in;position:relative;box-shadow:0 4px 16px rgba(36,67,77,.10)}
 .rec img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.rec::after{content:"לקריאה ←";position:absolute;inset:auto 0 0 0;padding:28px 0 10px;background:linear-gradient(transparent,#fff 70%);color:var(--plum-2);font:600 14px Rubik,sans-serif}
+.rec::after{content:"";position:absolute;inset:auto 0 0 0;padding:28px 0 10px;background:linear-gradient(transparent,#fff 70%);color:var(--plum-2);font:600 14px Rubik,sans-serif}
 dialog#rec-dlg{border:0;padding:0;width:min(520px,100vw);max-width:100vw;max-height:94vh;border-radius:var(--radius);background:#fff}
 dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
 #rec-dlg img{width:100%;display:block}
@@ -302,10 +302,9 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
   <section id="trips" style="padding-top:0">
     <div class="wrap">
       <h2 class="sec-title hand">הטיולים הבאים</h2>
-      <p class="sec-sub">לחצי על הטיול לפרטים נוספים.</p>
       <div class="trips" id="trips-list"></div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-credo.jpg"><source src="assets/video-credo.mp4" type="video/mp4"></video><figcaption>האני מאמין שלי בטיולי נשים</figcaption></figure></div>
-      <div class="recs-wrap"><h3>מה אומרות אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מבנות שטיילו איתי. לחצי על מכתב לקריאה</p><div class="recs" data-set="trip" data-n="19" role="list"></div></div>
+      <div class="recs-wrap"><h3>מה אומרות אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מבנות שטיילו איתי</p><div class="recs" data-set="trip" data-n="19" role="list"></div></div>
     </div>
   </section>
 
@@ -337,7 +336,7 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
         </div>
       </div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-plan.jpg"><source src="assets/video-plan.mp4" type="video/mp4"></video><figcaption>ככה נראה תכנון טיול</figcaption></figure></div>
-      <div class="recs-wrap"><h3>מה אומרים אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מלקוחות שתכננתי להם טיול. לחצי על מכתב לקריאה</p><div class="recs" data-set="plan" data-n="20" role="list"></div></div>
+      <div class="recs-wrap"><h3>מה אומרים אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מלקוחות שתכננתי להם טיול</p><div class="recs" data-set="plan" data-n="20" role="list"></div></div>
     </div>
   </section>
 
@@ -413,7 +412,7 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
       +'<li><b>סטטוס:</b> '+esc(t.status)+'</li></ul>'
       +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>'
       +'<h3>תקציר שאלות נפוצות</h3><dl class="faq">'+t.faq.map(function(f){return '<dt>'+esc(f.q)+'</dt><dd>'+esc(f.a)+'</dd>';}).join('')+'</dl>'
-      +'<a class="flyer-link" href="'+esc(t.flyer||t.img)+'" target="_blank" rel="noopener"><img src="'+esc(t.flyer||t.img)+'" alt="'+esc(t.alt)+'"><span>פתיחת הפלייר בגודל מלא</span></a>'
+      +'<a class="flyer-link" href="'+esc(t.flyer||t.img)+'" target="_blank" rel="noopener"><img src="'+esc(t.flyer||t.img)+'" alt="'+esc(t.alt)+'"></a>'
       +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>';
     dlg.showModal(); dlg.scrollTop=0; document.body.style.overflow='hidden';
   }
