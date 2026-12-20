@@ -413,7 +413,7 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
       +'<li><b>סטטוס:</b> '+esc(t.status)+'</li></ul>'
       +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>'
       +'<h3>תקציר שאלות נפוצות</h3><dl class="faq">'+t.faq.map(function(f){return '<dt>'+esc(f.q)+'</dt><dd>'+esc(f.a)+'</dd>';}).join('')+'</dl>'
-      +'<a class="flyer-link" href="'+esc(t.img)+'" target="_blank" rel="noopener"><img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'"><span>פתיחת הפלייר בגודל מלא</span></a>'
+      +'<a class="flyer-link" href="'+esc(t.flyer||t.img)+'" target="_blank" rel="noopener"><img src="'+esc(t.flyer||t.img)+'" alt="'+esc(t.alt)+'"><span>פתיחת הפלייר בגודל מלא</span></a>'
       +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>';
     dlg.showModal(); dlg.scrollTop=0; document.body.style.overflow='hidden';
   }
