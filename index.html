@@ -31,7 +31,7 @@ h3,.card h3,.price h3,.incl h3,.tip h3{font-family:Trashim,Rubik,sans-serif;font
 header{position:relative;z-index:10;background:rgba(241,246,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:12px 6px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
-.brand img{width:120px;height:120px}
+.brand img{width:170px;height:170px}
 nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
 nav a:hover{background:#E2EDF1}
@@ -197,10 +197,12 @@ footer img{width:72px;margin:0 auto 10px}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 .menu-btn{display:none}
 @media (max-width:700px){
-  .bar{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:8px}
-  .brand img{width:64px;height:64px}
+  .bar{position:relative;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;padding-block:10px}
+  .brand img{width:124px;height:124px}
+  .menu-btn{position:absolute;top:14px;inset-inline-start:0}
   .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--plum);font:inherit;font-weight:500;cursor:pointer}
   .menu-btn svg{width:22px;height:22px}
+  .bar > .menu-btn{padding:8px 12px}
   nav{display:none;flex:1 0 100%;order:3;flex-direction:column;gap:0;padding-bottom:8px}
   nav.open{display:flex}
   nav a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line);border-radius:0}
