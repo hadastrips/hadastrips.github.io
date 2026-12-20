@@ -71,14 +71,15 @@ section{padding:64px 0}
 
 
 
-@media (max-width:700px){header{position:static}nav a{padding:8px 10px}}
+
 /* pricing */
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 .price{background:var(--plum);color:#fff;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center}
 .price:nth-child(2){background:var(--plum-2)}
 .price h3{margin:0;font-size:22px;font-weight:500;color:#D6E6EC}
 .price .amt{margin:6px 0 0;font-size:20px}
-.price .amt b{font-size:56px;line-height:1;font-weight:600}
+.price .amt b{display:block;font-size:56px;line-height:1;font-weight:600}
+.price .amt span{display:block;margin-top:4px}
 .price .min{margin:6px 0 0;color:#D6E6EC}
 .incl{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 @media (max-width:620px){.incl{grid-column:auto}}
@@ -87,7 +88,34 @@ section{padding:64px 0}
 .incl li{margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
 .incl .em{font-size:22px;line-height:1.3}
 .incl .note{color:var(--muted);font-size:15px;margin:0 0 16px}
-/* trips flip */
+
+/* trip cards + dialog */
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.trip{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.trip-img{all:unset;cursor:pointer;display:block}
+.trip-img img{width:100%;aspect-ratio:1529/2048;object-fit:cover;display:block}
+.trip-img:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
+.trip-info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.trip-info h3{margin:0;font-size:22px}
+.trip-info p{margin:0;color:var(--muted)}
+.trip-info .btn{margin-top:8px;width:100%}
+.pill{font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--sage-soft);color:var(--plum)}
+.pill.last{background:#B3261E;color:#fff}.pill.full{background:var(--plum);color:#fff}
+dialog#trip-dlg{border:0;padding:0;width:min(640px,100vw);max-width:100vw;max-height:92vh;border-radius:var(--radius);background:#fff;color:var(--plum)}
+dialog#trip-dlg::backdrop{background:rgba(20,40,48,.55)}
+@media (max-width:700px){dialog#trip-dlg{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}}
+.dlg-bar{position:sticky;top:0;background:#fff;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:flex-start;z-index:1}
+#trip-body{padding:8px 20px 28px;display:flex;flex-direction:column;gap:12px}
+#trip-body h2{font-family:Trashim,Rubik,sans-serif;font-size:32px;margin:8px 0 0}
+#trip-body h3{margin:12px 0 0;font-size:22px}
+.facts{list-style:none;margin:0;padding:14px 16px;background:var(--cream);border-radius:14px;display:flex;flex-direction:column;gap:6px}
+#trip-body .btn{align-self:stretch}
+#trip-body .faq{margin:0}
+.faq dt{font-weight:600;margin-top:12px}.faq dt:first-child{margin-top:0}
+.faq dd{margin:2px 0 0;color:var(--muted)}
+.flyer-link{display:block;text-decoration:none;text-align:center;color:var(--sage);font-weight:500}
+.flyer-link img{width:100%;border-radius:12px;margin-bottom:6px}
+/* old flip (unused) */
 .trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
 .flip{position:relative;perspective:1400px;aspect-ratio:1529/2048}
 .flip .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
@@ -154,7 +182,7 @@ a.video-slot:hover{filter:brightness(1.1)}
 .tip.open .chev{transform:rotate(180deg)}
 .body{display:none;padding:0 20px 22px;white-space:pre-line;font-size:16px;border-top:1px dashed var(--line);padding-top:16px;overflow-wrap:anywhere}
 .tip.open .body{display:block}
-.body a{color:var(--sage);font-weight:500}
+.body a{color:var(--sage);font-weight:500;white-space:nowrap}
 mark{background:#F6E3B0;color:inherit;border-radius:3px;padding:0 2px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 
@@ -167,14 +195,27 @@ mark{background:#F6E3B0;color:inherit;border-radius:3px;padding:0 2px}
 footer{padding:36px 0 48px;color:var(--muted);font-size:14px;text-align:center}
 footer img{width:72px;margin:0 auto 10px}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.menu-btn{display:none}
+@media (max-width:700px){
+  .bar{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:8px}
+  .brand img{width:64px;height:64px}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--plum);font:inherit;font-weight:500;cursor:pointer}
+  .menu-btn svg{width:22px;height:22px}
+  nav{display:none;flex:1 0 100%;order:3;flex-direction:column;gap:0;padding-bottom:8px}
+  nav.open{display:flex}
+  nav a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line);border-radius:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .chip{flex:none}
+}
 </style>
 </head>
 <body>
 
-<header>
+<header id="page-top">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="הדס טרכטר, לוקחת אותך רחוק - לראש העמוד"><img src="assets/logo.png" alt="הדס טרכטר, לוקחת אותך רחוק"></a>
-    <nav aria-label="ניווט ראשי">
+    <a class="brand" href="#page-top" aria-label="הדס טרכטר, לוקחת אותך רחוק - לראש העמוד"><img src="assets/logo.png" alt="הדס טרכטר, לוקחת אותך רחוק"></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
+    <nav aria-label="ניווט ראשי" id="main-nav">
       <a href="#about">מי אני</a>
       <a href="#services">מה אני עושה</a>
       <a href="#trips">טיולים</a>
@@ -207,7 +248,7 @@ footer img{width:72px;margin:0 auto 10px}
   <section id="about">
     <div class="wrap about">
       <div>
-        <h2 class="sec-title hand">נעים מאוד, אני הדס 🙋🏻‍♀️</h2>
+        <h2 class="sec-title hand">נעים מאוד, <span style="white-space:nowrap">אני הדס 🙋🏻‍♀️</span></h2>
         <p>נשואה ואמא לחמישה בנדיטים, רו״ח בהכשרתי ובניסיוני, שבשנים האחרונות די זנחה את עולם הכספים לטובת עולם מלא יופי, נופים, אקסטרים וכיף.</p>
         <p>אני אוהבת לטייל בחו״ל. אחיות שלי יגידו ש״אוהבת״ זאת מילה קטנטנה, אמא שלי תגלגל עיניים, והילדים יגידו שאני לא לוקחת אותם מספיק 😁</p>
         <p>לפני כמה שנים פתחתי קבוצת וואטסאפ כדי לחלוק עם חברות את מה שלמדתי: איך מזמינים טיסות בזול, איך מטיילים עם ילדים, איך מסתדרים עם אוכל כשר. עם הזמן הקבוצה גדלה, ואני התמקצעתי ונהייתי מתכננת טיולים שמוציאה קבוצות נשים לחו״ל.</p>
@@ -263,12 +304,12 @@ footer img{width:72px;margin:0 auto 10px}
       <div class="price-grid">
         <div class="price">
           <h3>טיול עירוני</h3>
-          <p class="amt"><b>250₪</b> ליום</p>
+          <p class="amt"><b>250₪</b><span>ליום</span></p>
           <p class="min">מינימום 4 ימים</p>
         </div>
         <div class="price">
           <h3>טיול בטבע</h3>
-          <p class="amt"><b>300₪</b> ליום</p>
+          <p class="amt"><b>300₪</b><span>ליום</span></p>
           <p class="min">מינימום 3 ימים</p>
         </div>
         <div class="incl">
@@ -310,10 +351,9 @@ footer img{width:72px;margin:0 auto 10px}
     </div>
   </section>
 
-  <section id="join">
+  <section id="join-sec">
     <div class="wrap">
-      <div class="vids" style="margin-bottom:24px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg"><source src="assets/video-promo.mp4" type="video/mp4"></video><figcaption>בואי לראות עוד פרטים על קבוצת הטיולים הסודית שלי</figcaption></figure></div>
-      <div class="join">
+      <div class="join" id="join">
         <div>
           <h2 class="hand">בואי לקבוצה</h2>
           <p>קבוצה שקטה, רק לנשים. <b style="color:#fff">בקבוצה עולה תוכן שלא תמצאי באתר:</b> דילטיול, מבצעי טיסות ועדכוני תעופה בזמן אמת, סיכומי טיול מלאים וסרטוני הדרכה. התוכן עליי, הקפה עלייך ☕</p>
@@ -323,39 +363,53 @@ footer img{width:72px;margin:0 auto 10px}
           אני רוצה להצטרף
         </a>
       </div>
+      <div class="vids" style="margin-top:36px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg"><source src="assets/video-promo.mp4" type="video/mp4"></video><figcaption>בואי לראות עוד פרטים על קבוצת הטיולים הסודית שלי</figcaption></figure></div>
     </div>
   </section>
 </main>
 
 <footer>
   <img src="assets/logo.png" alt="">
-  הדס טרכטר · לוקחת אותך רחוק · <a href="https://wa.me/972505685356" target="_blank" rel="noopener">050-5685356</a>
+  הדס טרכטר · לוקחת אותך רחוק · <a href="https://wa.me/972505685356?text=%D7%94%D7%99%D7%99%20%D7%94%D7%93%D7%A1%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A" target="_blank" rel="noopener">050-5685356</a>
 </footer>
+
+<dialog id="trip-dlg" aria-labelledby="trip-title"><div class="dlg-bar"><button type="button" id="trip-close" class="btn ghost">סגירה ✕</button></div><div id="trip-body"></div></dialog>
 
 <script src="tips.js"></script>
 <script src="trips.js"></script>
 <script>
 (function(){
   var T = window.TRIPS || [], box = document.getElementById('trips-list');
+  var dlg = document.getElementById('trip-dlg'), dbody = document.getElementById('trip-body'), lastBtn = null;
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var turn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>';
+  function wa(t){ return 'https://wa.me/972505685356?text='+encodeURIComponent('היי הדס, אשמח לשמוע על '+t.title); }
   T.forEach(function(t){
-    var front = t.img ? '<img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'">'
-      : '<div class="made"><span class="hand" style="font-size:22px">חדש!</span><h3 class="hand">'+esc(t.title)+'</h3><p class="when">'+esc(t.when)+'</p><p>'+esc(t.sub||'')+'</p></div>';
-    var el=document.createElement('div'); el.className='flip';
-    el.innerHTML='<div class="in">'
-      +'<div class="face front">'+front+'<span class="hint">'+turn+'לפרטים נוספים</span>'
-      +'<button type="button" aria-label="'+esc(t.title)+': פרטים נוספים"></button></div>'
-      +'<div class="face back" aria-hidden="true"><div class="top"><div><h3>'+esc(t.title)+'</h3><small>'+esc(t.when)+' · '+esc(t.status)+'</small></div><button type="button" class="x" aria-label="חזרה לפלייר">'+turn+'</button></div>'
-      +'<dl class="faq">'+t.faq.map(function(f){return '<dt>'+esc(f.q)+'</dt><dd>'+esc(f.a)+'</dd>';}).join('')+'</dl>'
-      +'<div class="cta"><a class="btn" href="https://wa.me/972505685356?text='+encodeURIComponent('היי הדס, אשמח לשמוע על '+t.title)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a></div></div>'
-      +'</div>';
-    var fr=el.querySelector('.front'), bk=el.querySelector('.back');
-    function set(on){ el.classList.toggle('on',on); bk.setAttribute('aria-hidden',!on); fr.setAttribute('aria-hidden',on); (on?bk.querySelector('.x'):fr.querySelector('button')).focus({preventScroll:true}); }
-    fr.querySelector('button').addEventListener('click',function(){set(true);});
-    bk.querySelector('.x').addEventListener('click',function(){set(false);});
+    var el=document.createElement('article'); el.className='trip';
+    el.innerHTML='<button type="button" class="trip-img" aria-label="'+esc(t.title)+': פרטים נוספים"><img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'" loading="lazy"></button>'
+      +'<div class="trip-info"><span class="pill '+esc(t.statusKind)+'">'+esc(t.status)+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.when)+(t.price?' · '+esc(t.price):'')+'</p>'
+      +'<button type="button" class="btn">לפרטים נוספים</button></div>';
+    el.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ open(t,b); }); });
     box.appendChild(el);
   });
+  function open(t,btn){
+    lastBtn=btn;
+    dbody.innerHTML='<h2 id="trip-title">'+esc(t.title)+'</h2>'
+      +'<ul class="facts"><li><b>מתי:</b> '+esc(t.when)+'</li><li><b>טיסות:</b> '+esc(t.flights)+'</li>'
+      +(t.price?'<li><b>מחיר:</b> '+esc(t.price)+(t.priceNote?' ('+esc(t.priceNote)+')':'')+'</li>':'')
+      +'<li><b>סטטוס:</b> '+esc(t.status)+'</li></ul>'
+      +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>'
+      +'<h3>תקציר שאלות נפוצות</h3><dl class="faq">'+t.faq.map(function(f){return '<dt>'+esc(f.q)+'</dt><dd>'+esc(f.a)+'</dd>';}).join('')+'</dl>'
+      +'<a class="flyer-link" href="'+esc(t.img)+'" target="_blank" rel="noopener"><img src="'+esc(t.img)+'" alt="'+esc(t.alt)+'"><span>פתיחת הפלייר בגודל מלא</span></a>'
+      +'<a class="btn" href="'+wa(t)+'" target="_blank" rel="noopener">'+(t.statusKind==='full'?'רשימת המתנה / הטיול הבא':'דברי איתי על הטיול')+'</a>';
+    dlg.showModal(); dlg.scrollTop=0; document.body.style.overflow='hidden';
+  }
+  function close(){ dlg.close(); }
+  dlg.addEventListener('close',function(){ document.body.style.overflow=''; if(lastBtn) lastBtn.focus({preventScroll:true}); });
+  document.getElementById('trip-close').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  var mb=document.getElementById('menu-btn'), nav=document.getElementById('main-nav');
+  mb.addEventListener('click',function(){ var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && nav.classList.contains('open')){ e.preventDefault(); nav.classList.remove('open'); mb.setAttribute('aria-expanded',false); var t=document.querySelector(e.target.getAttribute('href')); if(t){ t.scrollIntoView(); history.replaceState(null,'',e.target.getAttribute('href')); } } });
 })();
 
 (function(){
@@ -369,7 +423,8 @@ footer img{width:72px;margin:0 auto 10px}
   function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
   function fmt(text, terms){
     var h = esc(text);
-    h = h.replace(/(https?:\/\/[^\s<]+)/g, function(u){ return '<a href="'+u+'" target="_blank" rel="noopener">'+(u.length>45?u.slice(0,42)+'…':u)+'</a>'; });
+    h = h.replace(/(https?:\/\/[^\s<]+)/g, function(u){ var d=u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]; return '<a class="ext" href="'+u+'" target="_blank" rel="noopener">לאתר '+d+' ↗</a>'; });
+    h = h.replace(/''/g,'״');
     h = h.replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
     terms.forEach(function(t){ if(t.length>1){ h = h.replace(new RegExp('(?![^<]*>)('+escRe(esc(t))+')','g'),'<mark>$1</mark>'); }});
     return h;
@@ -394,9 +449,11 @@ footer img{width:72px;margin:0 auto 10px}
     items.sort(function(a,b){ return nterms.length ? (score(b)-score(a)) || (b.n-a.n) : b.n-a.n; });
     var total = items.length, limited = !all && !terms.length && cat==='הכל';
     if (limited) items = items.slice(0,3);
-    more.hidden = !limited; more.textContent = 'לכל '+TIPS.length+' הטיפטיולים';
+    var filtered = terms.length || cat!=='הכל';
+    more.hidden = false;
+    more.textContent = filtered ? 'ניקוי החיפוש והצגת כל הטיפים' : (all ? 'הצגת פחות' : 'לכל '+TIPS.length+' הטיפטיולים');
     count.textContent = limited ? 'הטיפטיולים האחרונים' : total ? (total===TIPS.length ? TIPS.length+' טיפים' : 'נמצאו '+total+' טיפים') : '';
-    list.innerHTML = items.length ? '' : '<div class="empty">לא מצאתי טיפ כזה. אולי תנסי מילה אחרת? או <a href="https://wa.me/972505685356" target="_blank" rel="noopener">שאלי אותי</a> 🙋🏻‍♀️</div>';
+    list.innerHTML = items.length ? '' : '<div class="empty">לא מצאתי טיפ כזה. אולי תנסי מילה אחרת? או <a href="https://wa.me/972505685356?text=%D7%94%D7%99%D7%99%20%D7%94%D7%93%D7%A1%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%95%D7%9C" target="_blank" rel="noopener">שאלי אותי</a> 🙋🏻‍♀️</div>';
     items.forEach(function(t, i){
       var el = document.createElement('article'); el.className='tip' + (terms.length && i<3 ? ' open':'');
       var id = 'tb'+t.n+'-'+i;
@@ -411,7 +468,11 @@ footer img{width:72px;margin:0 auto 10px}
       list.appendChild(el);
     });
   }
-  more.addEventListener('click', function(){ all=true; render(); });
+  more.addEventListener('click', function(){
+    if (q.trim() || cat!=='הכל') { q=''; input.value=''; cat='הכל'; all=true; Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed', x.textContent==='הכל');}); }
+    else { all=!all; if(!all) document.getElementById('tips').scrollIntoView(); }
+    render();
+  });
   var timer; input.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(function(){ q=input.value; render(); },120); });
   render();
 })();
