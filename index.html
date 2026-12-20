@@ -337,7 +337,7 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
         </div>
       </div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-plan.jpg"><source src="assets/video-plan.mp4" type="video/mp4"></video><figcaption>ככה נראה תכנון טיול</figcaption></figure></div>
-      <div class="recs-wrap"><h3>מה אומרים אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מלקוחות שתכננתי להם טיול</p><div class="recs" data-set="plan" data-n="20" role="list"></div></div>
+      <div class="recs-wrap"><h3>מה אומרים אחרי הטיול 💬</h3><p class="sub">מכתבים אמיתיים מלקוחות שתכננתי להם טיול</p><div class="recs" data-set="plan" data-n="20" data-rev="1" role="list"></div></div>
     </div>
   </section>
 
@@ -496,10 +496,12 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
   var d=document.getElementById('rec-dlg'), im=document.getElementById('rec-img'), last=null;
   document.querySelectorAll('.recs').forEach(function(box){
     var set=box.dataset.set, n=+box.dataset.n;
-    for(var i=1;i<=n;i++){
+    var rev=box.dataset.rev==='1';
+    for(var k=1;k<=n;k++){
+      var i=rev?n+1-k:k;
       var src='assets/rec/'+set+'-'+(i<10?'0':'')+i+'.jpg';
       var b=document.createElement('button'); b.type='button'; b.className='rec'; b.setAttribute('role','listitem');
-      b.setAttribute('aria-label','המלצה '+i+' מתוך '+n);
+      b.setAttribute('aria-label','המלצה '+k+' מתוך '+n);
       b.innerHTML='<img src="'+src+'" alt="צילום מסך של המלצה מלקוחות" loading="lazy">';
       (function(src,b){ b.addEventListener('click',function(){ last=b; im.src=src; d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; }); })(src,b);
       box.appendChild(b);
