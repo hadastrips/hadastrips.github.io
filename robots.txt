@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hadastrips.github.io/sitemap.xml
+Sitemap: https://hadastrips.co.il/sitemap.xml
