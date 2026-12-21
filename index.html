@@ -529,8 +529,9 @@ dialog#rec-dlg{width:min(760px,100vw)}
       var src='assets/rec/'+set+'-'+(i<10?'0':'')+i+'.jpg'+(set==='summary'?'?v=2':'');
       var b=document.createElement('button'); b.type='button'; b.className='rec'; b.setAttribute('role','listitem');
       b.setAttribute('aria-label',(set==='summary'?'עמוד ':'המלצה ')+k+' מתוך '+n);
-      b.innerHTML='<img src="'+src+'" alt="צילום מסך של המלצה מלקוחות" loading="lazy">';
-      (function(src,b){ b.addEventListener('click',function(){ last=b; im.src=src; d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; }); })(src,b);
+      var alt=set==='summary'?'סיכום טיול לדולומיטים בשלכת, עמוד '+k+' מתוך '+n:(set==='plan'?'צילום מסך של משוב מלקוחה על תכנון טיול':'צילום מסך של המלצה ממטיילת');
+      b.innerHTML='<img src="'+src+'" alt="'+alt+'" loading="lazy">';
+      (function(src,b,alt){ b.addEventListener('click',function(){ last=b; im.src=src; im.alt=alt; d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; }); })(src,b,alt);
       box.appendChild(b);
     }
     if(box.dataset.more){ var m=document.createElement('a'); m.className='rec rec-more'; m.href='#join'; m.setAttribute('role','listitem'); m.innerHTML='<span>להמשך הסיכום<br>ועוד עשרות סיכומים<br><b>בואי לקבוצה</b></span>'; box.appendChild(m); }
