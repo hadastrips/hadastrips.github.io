@@ -216,8 +216,9 @@ footer img{width:72px;margin:0 auto 10px}
   .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--plum);font:inherit;font-weight:500;cursor:pointer}
   .menu-btn svg{width:22px;height:22px}
   .bar > .menu-btn{padding:8px 12px}
-  nav{display:none;flex:1 0 100%;order:3;flex-direction:column;gap:0;padding-bottom:8px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:4px 20px 10px;background:#fff;box-shadow:0 14px 28px rgba(36,67,77,.18);border-bottom-left-radius:18px;border-bottom-right-radius:18px}
   nav.open{display:flex}
+  nav a:last-child{border-bottom:0}
   nav a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line);border-radius:0}
   .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
   .chip{flex:none}
@@ -236,8 +237,8 @@ dialog#rec-dlg::backdrop{background:rgba(20,40,48,.6)}
 .brand img{transition:width .25s,height .25s}
 header.small .brand img{width:76px;height:76px}
 header.small .bar{padding-block:6px 4px}
-[id]{scroll-margin-top:130px}
-@media (max-width:700px){header.small .brand img{width:58px;height:58px}header.small .menu-btn{top:9px}[id]{scroll-margin-top:84px}}
+[id]{scroll-margin-top:150px}
+@media (max-width:700px){header.small .brand img{width:58px;height:58px}header.small .menu-btn{top:9px}[id]{scroll-margin-top:104px}}
 .tagline{margin:0 0 12px;font-weight:600;color:var(--plum-2);font-size:clamp(22px,2.6vw,28px);line-height:1.3}
 .ctas{flex-wrap:wrap}
 .vid-title{font-family:Trashim,Rubik,sans-serif;font-size:28px;text-align:center;margin:40px 0 0}
@@ -246,6 +247,25 @@ header.small .bar{padding-block:6px 4px}
 .rec-more::after{display:none}
 .rec-more b{font-family:Trashim,Rubik,sans-serif;font-size:26px}
 dialog#rec-dlg{width:min(760px,100vw)}
+.mi-close{display:none;font-size:18px;line-height:1}
+.menu-btn[aria-expanded="true"] .mi-close{display:inline}
+.menu-btn[aria-expanded="true"] svg{display:none}
+.recs{scrollbar-width:none}
+.recs::-webkit-scrollbar{display:none}
+.recs-box{position:relative}
+.rec-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.95);color:var(--plum);font-size:22px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 4px 12px rgba(36,67,77,.15);display:flex;align-items:center;justify-content:center}
+.rec-nav.prev{right:-8px}.rec-nav.next{left:-8px}
+.rec-nav[disabled]{opacity:0;pointer-events:none}
+@media (max-width:700px){.rec-nav{display:none}}
+.dlg-bar{align-items:center;gap:8px}
+.dlg-pager{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.dlg-pager button{min-height:42px;min-width:42px;padding:6px 12px;font-size:16px}
+.dlg-pager span{color:var(--muted);font-size:14px;min-width:4.5em;text-align:center}
+.tiplist{display:block;columns:2 330px;column-gap:16px}
+.tiplist .tip{break-inside:avoid;margin-bottom:16px;display:block}
+.tiplist .empty{column-span:all}
+h1,h2,h3,.tagline,.sec-sub,.lead{text-wrap:balance}
+p{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -253,7 +273,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
 <header id="page-top">
   <div class="wrap bar">
     <a class="brand" href="#page-top" aria-label="הדס טרכטר, לוקחת אותך רחוק - לראש העמוד"><img src="assets/logo.png" alt="הדס טרכטר, לוקחת אותך רחוק"></a>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav"><span class="mi-close" aria-hidden="true">✕</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mi-txt">תפריט</span></button>
     <nav aria-label="ניווט ראשי" id="main-nav">
       <a href="#about">מי אני</a>
       <a href="#services">מה אני עושה</a>
@@ -329,7 +349,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
       <h2 class="sec-title hand">הטיולים הבאים</h2>
       <div class="trips" id="trips-list"></div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-credo.jpg?v=3"><source src="assets/video-credo.mp4?v=2" type="video/mp4"></video><figcaption>האני מאמין שלי בטיולי נשים</figcaption></figure></div>
-      <div class="recs-wrap"><h3>ואיך היתה החוויה למטיילות?</h3><div class="recs" data-set="trip" data-n="19" role="list"></div></div>
+      <div class="recs-wrap"><h3>ואיך היתה החוויה למטיילות?</h3><div class="recs" data-set="trip" data-n="19" ></div></div>
     </div>
   </section>
 
@@ -361,7 +381,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
         </div>
       </div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-plan.jpg?v=3"><source src="assets/video-plan.mp4?v=3" type="video/mp4"></video><figcaption>ככה נראה תכנון טיול</figcaption></figure></div>
-      <div class="recs-wrap"><h3>המשובים שאחרי</h3><div class="recs" data-set="plan" data-n="20" data-rev="1" role="list"></div></div>
+      <div class="recs-wrap"><h3>המשובים שאחרי</h3><div class="recs" data-set="plan" data-n="20" data-rev="1" ></div></div>
     </div>
   </section>
 
@@ -383,7 +403,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
         </a>
       </div>
       <h3 class="vid-title">מה עוד יש בקבוצה שלי?</h3><div class="vids" style="margin-top:12px"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-promo.jpg?v=2"><source src="assets/video-promo.mp4?v=2" type="video/mp4"></video></figure></div>
-      <h3 class="vid-title">סיכום טיול לדוגמה: דולומיטים בשלכת 🍂</h3><div class="recs-wrap" style="margin-top:14px"><div class="recs" data-set="summary" data-n="13" data-more="1" role="list"></div></div>
+      <h3 class="vid-title">סיכום טיול לדוגמה: דולומיטים בשלכת 🍂</h3><div class="recs-wrap" style="margin-top:14px"><div class="recs" data-set="summary" data-n="13" data-more="1" ></div></div>
     </div>
   </section>
 
@@ -414,9 +434,9 @@ dialog#rec-dlg{width:min(760px,100vw)}
 
 <dialog id="trip-dlg" aria-labelledby="trip-title"><div class="dlg-bar"><button type="button" id="trip-close" class="btn ghost">סגירה ✕</button></div><div id="trip-body"></div></dialog>
 
-<dialog id="rec-dlg" aria-label="המלצה"><div class="dlg-bar"><button type="button" id="rec-close" class="btn ghost">סגירה ✕</button></div><img id="rec-img" alt=""></dialog>
-<script src="tips.js?v=2"></script>
-<script src="trips.js?v=2"></script>
+<dialog id="rec-dlg" aria-label="המלצה"><div class="dlg-bar"><button type="button" id="rec-close" class="btn ghost">סגירה ✕</button><div class="dlg-pager"><button type="button" id="rec-prev" class="btn ghost" aria-label="הקודם">→</button><span id="rec-pos" aria-live="polite"></span><button type="button" id="rec-next" class="btn ghost" aria-label="הבא">←</button></div></div><img id="rec-img" alt=""></dialog>
+<script src="tips.js?v=3"></script>
+<script src="trips.js?v=3"></script>
 <script>
 (function(){
   var T = window.TRIPS || [], box = document.getElementById('trips-list');
@@ -449,8 +469,11 @@ dialog#rec-dlg{width:min(760px,100vw)}
   document.getElementById('trip-close').addEventListener('click',close);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
   var mb=document.getElementById('menu-btn'), nav=document.getElementById('main-nav');
-  mb.addEventListener('click',function(){ var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
-  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && nav.classList.contains('open')){ e.preventDefault(); nav.classList.remove('open'); mb.setAttribute('aria-expanded',false); var t=document.querySelector(e.target.getAttribute('href')); if(t){ t.scrollIntoView(); history.replaceState(null,'',e.target.getAttribute('href')); } } });
+  function setMenu(o){ nav.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); mb.querySelector('.mi-txt').textContent=o?'סגירה':'תפריט'; }
+  mb.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && nav.classList.contains('open')){ setMenu(false); mb.focus(); } });
+  document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target) && !mb.contains(e.target)) setMenu(false); });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && nav.classList.contains('open')){ e.preventDefault(); setMenu(false); var t=document.querySelector(e.target.getAttribute('href')); if(t){ t.scrollIntoView(); history.replaceState(null,'',e.target.getAttribute('href')); } } });
 })();
 
 (function(){
@@ -510,7 +533,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
     });
   }
   more.addEventListener('click', function(){
-    if (q.trim() || cat!=='הכל') { q=''; input.value=''; cat='הכל'; all=true; Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed', x.textContent==='הכל');}); }
+    if (q.trim() || cat!=='הכל') { q=''; input.value=''; cat='הכל'; all=true; Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed', x.textContent==='הכל');}); render(); document.getElementById('tips').scrollIntoView(); return; }
     else { all=!all; if(!all) document.getElementById('tips').scrollIntoView(); }
     render();
   });
@@ -520,25 +543,41 @@ dialog#rec-dlg{width:min(760px,100vw)}
 </script>
 <script>
 (function(){
-  var d=document.getElementById('rec-dlg'), im=document.getElementById('rec-img'), last=null;
+  var d=document.getElementById('rec-dlg'), im=document.getElementById('rec-img'), pos=document.getElementById('rec-pos'), pv=document.getElementById('rec-prev'), nx=document.getElementById('rec-next'), last=null, cur=null, idx=0;
+  function show(){ var it=cur.items[idx]; im.src=it.src; im.alt=cur.label+' '+(idx+1)+' מתוך '+cur.items.length; d.setAttribute('aria-label',cur.label); pos.textContent=(idx+1)+' / '+cur.items.length; pv.disabled=idx===0; nx.disabled=idx===cur.items.length-1; d.scrollTop=0; }
   document.querySelectorAll('.recs').forEach(function(box){
-    var set=box.dataset.set, n=+box.dataset.n;
-    var rev=box.dataset.rev==='1';
+    var set=box.dataset.set, n=+box.dataset.n, rev=box.dataset.rev==='1';
+    var label=set==='summary'?'עמוד מסיכום הטיול':'המלצה';
+    var group={label:label,items:[]};
+    box.removeAttribute('role');
     for(var k=1;k<=n;k++){
       var i=rev?n+1-k:k;
       var src='assets/rec/'+set+'-'+(i<10?'0':'')+i+'.jpg'+(set==='summary'?'?v=2':'');
-      var b=document.createElement('button'); b.type='button'; b.className='rec'; b.setAttribute('role','listitem');
-      b.setAttribute('aria-label',(set==='summary'?'עמוד ':'המלצה ')+k+' מתוך '+n);
-      b.innerHTML='<img src="'+src+'" alt="צילום מסך של המלצה מלקוחות" loading="lazy">';
-      (function(src,b){ b.addEventListener('click',function(){ last=b; im.src=src; d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; }); })(src,b);
+      var b=document.createElement('button'); b.type='button'; b.className='rec';
+      b.setAttribute('aria-label',label+' '+k+' מתוך '+n);
+      b.innerHTML='<img src="'+src+'" alt="" loading="lazy">';
+      group.items.push({src:src,btn:b});
+      (function(kk,b){ b.addEventListener('click',function(){ last=b; cur=group; idx=kk; show(); d.showModal(); document.body.style.overflow='hidden'; }); })(k-1,b);
       box.appendChild(b);
     }
-    if(box.dataset.more){ var m=document.createElement('a'); m.className='rec rec-more'; m.href='#join'; m.setAttribute('role','listitem'); m.innerHTML='<span>להמשך הסיכום<br>ועוד עשרות סיכומים<br><b>בואי לקבוצה</b></span>'; box.appendChild(m); }
+    if(box.dataset.more){ var m=document.createElement('a'); m.className='rec rec-more'; m.href='#join'; m.innerHTML='<span>להמשך הסיכום<br>ועוד עשרות סיכומים<br><b>בואי לקבוצה</b></span>'; box.appendChild(m); }
+    var wrap=document.createElement('div'); wrap.className='recs-box'; box.parentNode.insertBefore(wrap,box); wrap.appendChild(box);
+    var p=document.createElement('button'), q=document.createElement('button');
+    p.type=q.type='button'; p.className='rec-nav prev'; q.className='rec-nav next'; p.textContent='›'; q.textContent='‹';
+    p.setAttribute('aria-label','גלילה אחורה'); q.setAttribute('aria-label','גלילה קדימה'); p.tabIndex=q.tabIndex=-1;
+    wrap.appendChild(p); wrap.appendChild(q);
+    function step(dir){ box.scrollBy({left:dir*box.clientWidth*0.8,behavior:'smooth'}); }
+    p.addEventListener('click',function(){ step(1); }); q.addEventListener('click',function(){ step(-1); });
+    function upd(){ var max=box.scrollWidth-box.clientWidth, x=Math.abs(box.scrollLeft); p.disabled=x<4; q.disabled=x>max-4; }
+    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); setTimeout(upd,300);
   });
+  pv.addEventListener('click',function(){ if(idx>0){ idx--; show(); } });
+  nx.addEventListener('click',function(){ if(idx<cur.items.length-1){ idx++; show(); } });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){ nx.click(); } else if(e.key==='ArrowRight'){ pv.click(); } });
   function close(){ d.close(); }
   document.getElementById('rec-close').addEventListener('click',close);
   d.addEventListener('click',function(e){ if(e.target===d) close(); });
-  d.addEventListener('close',function(){ document.body.style.overflow=''; if(last) last.focus(); });
+  d.addEventListener('close',function(){ document.body.style.overflow=''; var b=cur&&cur.items[idx]?cur.items[idx].btn:last; if(b){ b.scrollIntoView({block:'nearest',inline:'nearest'}); b.focus({preventScroll:true}); } });
 })();
 </script>
 <script>
