@@ -254,7 +254,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
 .recs::-webkit-scrollbar{display:none}
 .recs-box{position:relative}
 .rec-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.95);color:var(--plum);font-size:22px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 4px 12px rgba(36,67,77,.15);display:flex;align-items:center;justify-content:center}
-.rec-nav.prev{right:-8px}.rec-nav.next{left:-8px}
+.rec-nav.prev{right:-24px}.rec-nav.next{left:-24px}
 .rec-nav[disabled]{opacity:0;pointer-events:none}
 @media (max-width:700px){.rec-nav{display:none}}
 .dlg-bar{align-items:center;gap:8px}
@@ -349,7 +349,7 @@ p{text-wrap:pretty}
       <h2 class="sec-title hand">הטיולים הבאים</h2>
       <div class="trips" id="trips-list"></div>
       <div class="vids"><figure class="vid"><video controls playsinline preload="none" poster="assets/video-credo.jpg?v=3"><source src="assets/video-credo.mp4?v=2" type="video/mp4"></video><figcaption>האני מאמין שלי בטיולי נשים</figcaption></figure></div>
-      <div class="recs-wrap"><h3>ואיך היתה החוויה למטיילות?</h3><div class="recs" data-set="trip" data-n="19" ></div></div>
+      <div class="recs-wrap"><h3>ואיך הייתה החוויה למטיילות?</h3><div class="recs" data-set="trip" data-n="19" ></div></div>
     </div>
   </section>
 
@@ -435,8 +435,8 @@ p{text-wrap:pretty}
 <dialog id="trip-dlg" aria-labelledby="trip-title"><div class="dlg-bar"><button type="button" id="trip-close" class="btn ghost">סגירה ✕</button></div><div id="trip-body"></div></dialog>
 
 <dialog id="rec-dlg" aria-label="המלצה"><div class="dlg-bar"><button type="button" id="rec-close" class="btn ghost">סגירה ✕</button><div class="dlg-pager"><button type="button" id="rec-prev" class="btn ghost" aria-label="הקודם">→</button><span id="rec-pos" aria-live="polite"></span><button type="button" id="rec-next" class="btn ghost" aria-label="הבא">←</button></div></div><img id="rec-img" alt=""></dialog>
-<script src="tips.js?v=3"></script>
-<script src="trips.js?v=3"></script>
+<script src="tips.js?v=4"></script>
+<script src="trips.js?v=4"></script>
 <script>
 (function(){
   var T = window.TRIPS || [], box = document.getElementById('trips-list');
@@ -473,7 +473,7 @@ p{text-wrap:pretty}
   mb.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && nav.classList.contains('open')){ setMenu(false); mb.focus(); } });
   document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target) && !mb.contains(e.target)) setMenu(false); });
-  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && nav.classList.contains('open')){ e.preventDefault(); setMenu(false); var t=document.querySelector(e.target.getAttribute('href')); if(t){ t.scrollIntoView(); history.replaceState(null,'',e.target.getAttribute('href')); } } });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && nav.classList.contains('open')){ setMenu(false); } });
 })();
 
 (function(){
@@ -516,7 +516,7 @@ p{text-wrap:pretty}
     var filtered = terms.length || cat!=='הכל';
     more.hidden = false;
     more.textContent = filtered ? 'ניקוי החיפוש והצגת כל הטיפים' : (all ? 'הצגת פחות' : 'לכל '+TIPS.length+' הטיפטיולים');
-    count.textContent = limited ? 'הטיפטיולים האחרונים' : total ? (total===TIPS.length ? TIPS.length+' טיפים' : 'נמצאו '+total+' טיפים') : '';
+    count.textContent = limited ? 'הטיפטיולים האחרונים' : total ? (total===TIPS.length ? TIPS.length+' טיפים' : (total===1 ? 'נמצא טיפ אחד' : 'נמצאו '+total+' טיפים')) : '';
     list.innerHTML = items.length ? '' : '<div class="empty">לא מצאתי טיפ כזה. אולי תנסי מילה אחרת? או <a href="https://wa.me/972522144246?text=%D7%94%D7%99%D7%99%20%D7%94%D7%93%D7%A1%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%95%D7%9C" target="_blank" rel="noopener">שאלי אותי</a> 🙋🏻‍♀️</div>';
     items.forEach(function(t, i){
       var el = document.createElement('article'); el.className='tip' + (terms.length && i<3 ? ' open':'');
@@ -544,7 +544,7 @@ p{text-wrap:pretty}
 <script>
 (function(){
   var d=document.getElementById('rec-dlg'), im=document.getElementById('rec-img'), pos=document.getElementById('rec-pos'), pv=document.getElementById('rec-prev'), nx=document.getElementById('rec-next'), last=null, cur=null, idx=0;
-  function show(){ var it=cur.items[idx]; im.src=it.src; im.alt=cur.label+' '+(idx+1)+' מתוך '+cur.items.length; d.setAttribute('aria-label',cur.label); pos.textContent=(idx+1)+' / '+cur.items.length; pv.disabled=idx===0; nx.disabled=idx===cur.items.length-1; d.scrollTop=0; }
+  function show(){ var it=cur.items[idx]; im.src=it.src; im.alt=cur.label+' '+(idx+1)+' מתוך '+cur.items.length; d.setAttribute('aria-label',cur.label); pos.textContent=(idx+1)+' מתוך '+cur.items.length; pv.disabled=idx===0; nx.disabled=idx===cur.items.length-1; d.scrollTop=0; }
   document.querySelectorAll('.recs').forEach(function(box){
     var set=box.dataset.set, n=+box.dataset.n, rev=box.dataset.rev==='1';
     var label=set==='summary'?'עמוד מסיכום הטיול':'המלצה';
@@ -568,8 +568,8 @@ p{text-wrap:pretty}
     wrap.appendChild(p); wrap.appendChild(q);
     function step(dir){ box.scrollBy({left:dir*box.clientWidth*0.8,behavior:'smooth'}); }
     p.addEventListener('click',function(){ step(1); }); q.addEventListener('click',function(){ step(-1); });
-    function upd(){ var max=box.scrollWidth-box.clientWidth, x=Math.abs(box.scrollLeft); p.disabled=x<4; q.disabled=x>max-4; }
-    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); setTimeout(upd,300);
+    function upd(){ var max=box.scrollWidth-box.clientWidth, x=Math.abs(box.scrollLeft); p.disabled=x<12; q.disabled=x>max-12; }
+    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd(); window.addEventListener('load',upd); setTimeout(upd,300);
   });
   pv.addEventListener('click',function(){ if(idx>0){ idx--; show(); } });
   nx.addEventListener('click',function(){ if(idx<cur.items.length-1){ idx++; show(); } });
@@ -582,6 +582,27 @@ p{text-wrap:pretty}
 </script>
 <script>
 (function(){var h=document.getElementById('page-top');function f(){h.classList.toggle('small',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById('page-top');
+  function go(hash){
+    var t=document.querySelector(hash); if(!t) return;
+    var had=h.classList.contains('small'); h.classList.add('small');
+    var off=h.getBoundingClientRect().height+12;
+    if(!had && window.scrollY<=60) h.classList.remove('small');
+    var y=t.getBoundingClientRect().top+window.scrollY-off;
+    var smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches && window.innerWidth>700;
+    window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'instant'});
+    history.replaceState(null,'',hash);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    var hash=a.getAttribute('href'); if(hash.length<2||hash==='#page-top') return;
+    if(!document.querySelector(hash)) return;
+    e.preventDefault(); go(hash);
+  });
+})();
 </script>
 </body>
 </html>
