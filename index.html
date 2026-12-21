@@ -41,7 +41,7 @@ img{max-width:100%;display:block}
 h3,.card h3,.price h3,.incl h3,.tip h3{font-family:Trashim,Rubik,sans-serif;font-weight:700}
 
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(241,246,249,.94);backdrop-filter:blur(8px)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(241,246,249,.94);backdrop-filter:blur(8px)}
 .bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:12px 6px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
 .brand img{width:170px;height:170px}
@@ -266,6 +266,7 @@ dialog#rec-dlg{width:min(760px,100vw)}
 .tiplist .empty{column-span:all}
 h1,h2,h3,.tagline,.sec-sub,.lead{text-wrap:balance}
 p{text-wrap:pretty}
+header.measuring,header.measuring *{transition:none!important}
 </style>
 </head>
 <body>
@@ -581,7 +582,7 @@ p{text-wrap:pretty}
 })();
 </script>
 <script>
-(function(){var h=document.getElementById('page-top');function f(){h.classList.toggle('small',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
+(function(){var h=document.getElementById('page-top');function f(){var y=window.scrollY;if(y>80)h.classList.add('small');else if(y<20)h.classList.remove('small');}function m(){var was=h.classList.contains('small');h.classList.add('measuring');h.classList.remove('small');document.body.style.paddingTop=h.offsetHeight+'px';if(was)h.classList.add('small');void h.offsetHeight;h.classList.remove('measuring');}m();window.addEventListener('resize',m);window.addEventListener('load',m);window.addEventListener('scroll',f,{passive:true});f();document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
 </script>
 <script>
 (function(){
@@ -590,7 +591,7 @@ p{text-wrap:pretty}
     var t=document.querySelector(hash); if(!t) return;
     var had=h.classList.contains('small'); h.classList.add('small');
     var off=h.getBoundingClientRect().height+12;
-    if(!had && window.scrollY<=60) h.classList.remove('small');
+    if(!had && window.scrollY<=80) h.classList.remove('small');
     var y=t.getBoundingClientRect().top+window.scrollY-off;
     var smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches && window.innerWidth>700;
     window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'instant'});
